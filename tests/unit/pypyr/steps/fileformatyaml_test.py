@@ -7,6 +7,7 @@ import ruamel.yaml as yaml
 from pypyr.context import Context
 from pypyr.errors import KeyInContextHasNoValueError, KeyNotInContextError
 import pypyr.steps.fileformatyaml as fileformat
+from tests.common.utils import DEFAULT_ENCODING
 
 
 def test_fileformatyaml_no_inpath_raises():
@@ -49,7 +50,7 @@ key3:
   - l32:
     - l321
     - l322
-    """)
+    """, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'ok1': 'ov1',
@@ -97,7 +98,7 @@ key3:
   - l32:
     - l321
     - l322{k5}
-""")
+""", encoding=DEFAULT_ENCODING)
 
     context = Context({
         'k1': 'v1',
@@ -155,7 +156,7 @@ key3:
   - l32:
     - l321
     - l322{k5}
-""")
+""", encoding=DEFAULT_ENCODING)
 
     context = Context({
         'k1': 'v1',
@@ -211,7 +212,7 @@ key3:
   - l32:
     - l321
     - l322{k5}
-""")
+""", encoding=DEFAULT_ENCODING)
 
     context = Context({
         'k1': 'v1',

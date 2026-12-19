@@ -6,6 +6,7 @@ import pytest
 from pypyr.context import Context
 from pypyr.errors import KeyInContextHasNoValueError, KeyNotInContextError
 import pypyr.steps.fileformat as fileformat
+from tests.common.utils import DEFAULT_ENCODING
 
 
 def test_fileformat_no_inpath_raises():
@@ -42,7 +43,7 @@ def test_fileformat_pass_no_substitutions(fs):
                'this !£$% * is line 5\n')
 
     in_path = './tests/testfiles/test.txt'
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'ok1': 'ov1',
@@ -72,7 +73,7 @@ def test_fileformat_edit_no_substitutions(fs):
                'this !£$% * is line 5\n')
 
     in_path = './tests/testfiles/out/edittest.txt'
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
     context = Context({
         'ok1': 'ov1',
         'fileFormat': {'in': in_path}})
@@ -101,7 +102,7 @@ this !£$% * is {k5} line 5
 """
 
     in_path = './tests/testfiles/testsubst.txt'
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'k1': 'v1',
@@ -142,7 +143,7 @@ this !£$% * is {k5} line 5
 """
 
     in_path = './tests/testfiles/testsubst.txt'
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'k1': 'v1',

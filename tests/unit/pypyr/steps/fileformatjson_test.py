@@ -7,6 +7,7 @@ import pytest
 from pypyr.context import Context
 from pypyr.errors import KeyInContextHasNoValueError, KeyNotInContextError
 import pypyr.steps.fileformatjson as fileformat
+from tests.common.utils import DEFAULT_ENCODING
 
 
 def test_fileformatjson_no_in_obj_raises():
@@ -57,7 +58,7 @@ def test_fileformatjson_pass_no_substitutions(fs):
 """
     in_path = './tests/testfiles/test.json'
 
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'ok1': 'ov1',
@@ -92,7 +93,7 @@ def test_fileformatjson_edit_no_substitutions(fs):
 """
     in_path = './tests/testfiles/out/edittest.json'
 
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'ok1': 'ov1',
@@ -132,7 +133,7 @@ def test_fileformatjson_pass_with_substitutions(fs):
 """
     in_path = './tests/testfiles/testsubst.json'
 
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'k1': 'v1',
@@ -188,7 +189,7 @@ def test_fileformatjson_pass_with_path_substitutions(fs):
 """
     in_path = './tests/testfiles/testsubst.json'
 
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'k1': 'v1',
