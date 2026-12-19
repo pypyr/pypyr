@@ -5,6 +5,8 @@ import logging
 import sys
 from unittest.mock import MagicMock, Mock
 
+DEFAULT_ENCODING = 'utf-8' if sys.flags.utf8_mode else None
+
 
 class DeepCopyMagicMock(MagicMock):
     """Derive a new MagicMock doing a deepcopy of args to calls.

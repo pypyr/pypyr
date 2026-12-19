@@ -4,6 +4,7 @@ import pytest
 from pypyr.context import Context
 from pypyr.errors import KeyInContextHasNoValueError, KeyNotInContextError
 import pypyr.steps.filereplace as filereplace
+from tests.common.utils import DEFAULT_ENCODING
 
 
 # region arg validation
@@ -75,7 +76,7 @@ def test_filereplace_pass_no_matches(fs):
                'this !£$% * is line 5\n')
 
     in_path = './tests/testfiles/test.txt'
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'ok1': 'ov1',
@@ -117,7 +118,7 @@ def test_filereplace_pass_with_replacements(fs):
                'this !£$% * is rm5 line 5\n')
 
     in_path = './tests/testfiles/testreplace.txt'
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'k1': 'X1',
@@ -220,7 +221,7 @@ def test_filereplace_pass_out_is_dir(fs):
                'this !£$% * is rm5 line 5\n')
 
     in_path = '/testreplace.txt'
-    fs.create_file(in_path, contents=payload)
+    fs.create_file(in_path, contents=payload, encoding=DEFAULT_ENCODING)
 
     context = Context({
         'k1': 'X1',
