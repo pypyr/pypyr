@@ -40,7 +40,7 @@ from yaml, json or just text.
 $ pip install --upgrade pypyr
 ```
 
-Tested against Python \>=3.7
+Tested against Python \>=3.11
 
 pypyr runs on Linux, MacOS & Windows. pypyr also runs fine on CI servers &
 containers - pretty much anywhere with a Python run-time will work.

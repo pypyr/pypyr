@@ -1,6 +1,6 @@
 [build-system]
 build-backend = "flit_core.buildapi"
-requires = ["flit_core >=3.2,<4"]
+requires = ["flit_core >=3.2,<5"]
 
 [project]
 authors = [{name = "Thomas Gaigher", email = "info@pypyr.io"}]
@@ -11,17 +11,16 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Topic :: Utilities",
   "License :: OSI Approved :: Apache Software License",
-  "Programming Language :: Python :: 3.7",
-  "Programming Language :: Python :: 3.8",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Typing :: Typed",
 ]
 dependencies = [
   "python-dateutil",
   "ruamel.yaml >= 0.17.32",
-  "tomli >= 1.1.0 ; python_version < '3.11'",
   "tomli-w",
 ]
 description = "task-runner for automation pipelines defined in yaml. cli & api."
@@ -30,7 +29,7 @@ keywords = ["task-runner", "automation", "devops", "ci/cd", "pipeline runner"]
 license = {file = "LICENSE"}
 name = "pypyr"
 readme = "README.md"
-requires-python = ">=3.7"
+requires-python = ">=3.11"
 
 [project.optional-dependencies]
 dev = [

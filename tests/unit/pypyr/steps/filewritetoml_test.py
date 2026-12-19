@@ -10,6 +10,7 @@ from pypyr.errors import (
     KeyInContextHasNoValueError,
     KeyNotInContextError)
 import pypyr.steps.filewritetoml as filewrite
+from tests.common.utils import not_iterable_msg
 
 
 def test_filewritetoml_no_filewritetoml_raises():
@@ -50,8 +51,8 @@ def test_filewritetoml_filewritetoml_not_iterable_raises():
 
     assert str(err_info.value) == (
         "context['fileWriteToml'] must exist, be iterable "
-        "and contain 'path' for pypyr.steps.filewritetoml. argument of type "
-        "'int' is not iterable")
+        "and contain 'path' for pypyr.steps.filewritetoml. "
+        f"{not_iterable_msg('int')}")
 
 
 def test_filewritetoml_empty_path_raises():

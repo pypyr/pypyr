@@ -7,6 +7,7 @@ from pypyr.errors import (ContextError,
                           KeyInContextHasNoValueError,
                           KeyNotInContextError)
 from pypyr.steps import add
+from tests.common.utils import not_iterable_msg
 
 
 # region validation
@@ -24,7 +25,7 @@ def test_add_not_a_dict():
 
     assert str(err.value) == (
         "context['add'] must exist, be iterable and contain 'set' for "
-        "pypyr.steps.add. argument of type 'int' is not iterable")
+        f"pypyr.steps.add. {not_iterable_msg('int')}")
 
 
 def test_add_no_base_object():
