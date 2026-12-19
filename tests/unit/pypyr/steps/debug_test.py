@@ -194,6 +194,10 @@ def test_complex_object():
     with patch_logger('pypyr.steps.debug', logging.INFO) as mock_logger_info:
         debug.run_step(context)
 
+    expected_od = ("OrderedDict({'a': 1, 'b': 2})"
+                   if sys.version_info >= (3, 12)
+                   else "OrderedDict([('a', 1), ('b', 2)])")
+
     assert mock_logger_info.mock_calls == [call(
         "\n"
         "{'bound_method': <bound method PyString.get_value "
@@ -207,7 +211,7 @@ def test_complex_object():
         " 'lambda': <function test_complex_object.<locals>.<lambda>"
         f" at {get_obj_hex(arb_lambda)}>,\n"
         " 'list': ['arb1', 'arb2', ['arb3']],\n"
-        " 'ordered_dict': OrderedDict([('a', 1), ('b', 2)]),\n"
+        f" 'ordered_dict': {expected_od},\n"
         " 'py': PyString('py_arb'),\n"
         " 'sic': SicString('sic_arb'),\n"
         " 'tuple': ('arb1', 'arb2'),\n"

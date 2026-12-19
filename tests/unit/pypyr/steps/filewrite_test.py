@@ -10,6 +10,7 @@ from pypyr.errors import (
     KeyInContextHasNoValueError,
     KeyNotInContextError)
 import pypyr.steps.filewrite as filewrite
+from tests.common.utils import not_iterable_msg
 
 # region validation
 
@@ -52,8 +53,8 @@ def test_filewrite_filewrite_not_iterable_raises():
 
     assert str(err_info.value) == (
         "context['fileWrite'] must exist, be iterable "
-        "and contain 'path' for pypyr.steps.filewrite. argument of type "
-        "'int' is not iterable")
+        "and contain 'path' for pypyr.steps.filewrite. "
+        f"{not_iterable_msg('int')}")
 
 
 def test_filewrite_empty_path_raises():

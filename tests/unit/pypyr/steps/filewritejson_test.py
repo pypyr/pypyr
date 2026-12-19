@@ -10,6 +10,7 @@ from pypyr.errors import (
     KeyInContextHasNoValueError,
     KeyNotInContextError)
 import pypyr.steps.filewritejson as filewrite
+from tests.common.utils import not_iterable_msg
 
 
 def test_filewritejson_no_filewritejson_raises():
@@ -50,8 +51,8 @@ def test_filewritejson_filewritejson_not_iterable_raises():
 
     assert str(err_info.value) == (
         "context['fileWriteJson'] must exist, be iterable "
-        "and contain 'path' for pypyr.steps.filewritejson. argument of type "
-        "'int' is not iterable")
+        "and contain 'path' for pypyr.steps.filewritejson. "
+        f"{not_iterable_msg('int')}")
 
 
 def test_filewritejson_empty_path_raises():

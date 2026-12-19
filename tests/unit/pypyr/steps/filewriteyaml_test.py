@@ -11,6 +11,7 @@ from pypyr.errors import (
     KeyInContextHasNoValueError,
     KeyNotInContextError)
 import pypyr.steps.filewriteyaml as filewrite
+from tests.common.utils import not_iterable_msg
 
 
 def test_filewriteyaml_no_filewriteyaml_raises():
@@ -51,8 +52,8 @@ def test_filewriteyaml_filewriteyaml_not_iterable_raises():
 
     assert str(err_info.value) == (
         "context['fileWriteYaml'] must exist, be iterable "
-        "and contain 'path' for pypyr.steps.filewriteyaml. argument of type "
-        "'int' is not iterable")
+        "and contain 'path' for pypyr.steps.filewriteyaml. "
+        f"{not_iterable_msg('int')}")
 
 
 def test_filewriteyaml_empty_path_raises():

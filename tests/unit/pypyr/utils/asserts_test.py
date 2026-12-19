@@ -4,6 +4,7 @@ from pypyr.errors import (ContextError,
                           KeyNotInContextError,
                           KeyInContextHasNoValueError)
 from pypyr.utils import asserts
+from tests.common.utils import not_iterable_msg
 
 # region assert_key_exists
 
@@ -51,7 +52,7 @@ def test_assert_key_has_value_object_not_iterable():
 
     assert str(err.value) == (
         "context[3] must exist, be iterable and contain 2 for "
-        "arb caller. argument of type 'int' is not iterable")
+        f"arb caller. {not_iterable_msg('int')}")
 
 
 def test_assert_key_has_value_object_not_iterable_no_parent():
@@ -62,8 +63,8 @@ def test_assert_key_has_value_object_not_iterable_no_parent():
                                      caller='arb caller')
 
     assert str(err.value) == (
-        "context[2] must exist and be iterable for arb caller. argument of "
-        "type 'int' is not iterable")
+        "context[2] must exist and be iterable for arb caller. "
+        f"{not_iterable_msg('int')}")
 
 # endregion assert_key_exists
 
@@ -141,7 +142,7 @@ def test_assert_key_has_value_object_none():
 
     assert str(err.value) == (
         "context['parent name'] must exist, be iterable and contain 'k1' for "
-        "arb caller. argument of type 'NoneType' is not iterable")
+        f"arb caller. {not_iterable_msg('NoneType')}")
 
 
 def test_assert_key_has_value_object_none_no_parent():
@@ -152,8 +153,8 @@ def test_assert_key_has_value_object_none_no_parent():
                                      caller='arb caller')
 
     assert str(err.value) == (
-        "context['k1'] must exist and be iterable for arb caller. argument of "
-        "type 'NoneType' is not iterable")
+        "context['k1'] must exist and be iterable for arb caller. "
+        f"{not_iterable_msg('NoneType')}")
 # endregion assert_key_has_value
 
 # region assert_key_is_truthy
@@ -234,7 +235,7 @@ def test_assert_key_is_truthy_object_none():
 
     assert str(err.value) == (
         "context['parent name'] must exist, be iterable and contain 'k1' for "
-        "arb caller. argument of type 'NoneType' is not iterable")
+        f"arb caller. {not_iterable_msg('NoneType')}")
 
 
 def test_assert_key_is_truthy_object_none_no_parent():
@@ -245,8 +246,8 @@ def test_assert_key_is_truthy_object_none_no_parent():
                                      caller='arb caller')
 
     assert str(err.value) == (
-        "context['k1'] must exist and be iterable for arb caller. argument of "
-        "type 'NoneType' is not iterable")
+        "context['k1'] must exist and be iterable for arb caller. "
+        f"{not_iterable_msg('NoneType')}")
 # endregion assert_key_is_truthy
 
 # region assert_keys_are_truthy

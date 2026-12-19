@@ -13,6 +13,7 @@ from pypyr.errors import (
     KeyInContextHasNoValueError,
     KeyNotInContextError)
 from pypyr.pipeline import Pipeline
+from tests.common.utils import not_iterable_msg
 
 # region behaves like a dictionary
 
@@ -239,9 +240,9 @@ def test_assert_child_key_has_value_raises_parent_not_iterable():
     with pytest.raises(ContextError) as err:
         context.assert_child_key_has_value('parent', 'child', 'arb')
 
-    assert str(err.value) == ("context['parent'] must exist, be iterable and "
-                              "contain 'child' for arb. argument of type 'int'"
-                              " is not iterable")
+    assert str(err.value) == (
+        "context['parent'] must exist, be iterable and "
+        f"contain 'child' for arb. {not_iterable_msg('int')}")
 
 
 def test_assert_key_exists_raises():
@@ -748,12 +749,12 @@ class ArbClassForEvalTest():
         """Arb test method."""
         return ArbClassForEvalTest.a + val
 
-    @ classmethod
+    @classmethod
     def dothing_class_method(cls, val):
         """Arb class method."""
         return cls.a - val
 
-    @ staticmethod
+    @staticmethod
     def dothing_static_method(val):
         """Arb static method."""
         return val + 2

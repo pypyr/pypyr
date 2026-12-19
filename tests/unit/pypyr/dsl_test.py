@@ -4046,7 +4046,7 @@ def test_while_loop_stop_no_max(mock_time_sleep):
     step_context = []
 
     def mock_step(context):
-        nonlocal step_count, step_context
+        nonlocal step_count
         step_count += 1
         step_context.append(deepcopy(context))
         if context['whileCounter'] == 3:
@@ -4084,7 +4084,7 @@ def test_while_loop_stop_and_max_stop_before_max(mock_time_sleep):
     step_context = []
 
     def mock_step(context):
-        nonlocal step_count, step_context
+        nonlocal step_count
         step_count += 1
         step_context.append(deepcopy(context))
         if context['whileCounter'] == 3:
@@ -4122,7 +4122,7 @@ def test_while_loop_stop_and_max_exhaust_max(mock_time_sleep):
     step_context = []
 
     def mock_step(context):
-        nonlocal step_count, step_context
+        nonlocal step_count
         step_count += 1
         step_context.append(deepcopy(context))
 
@@ -4162,7 +4162,7 @@ def test_while_loop_stop_and_max_exhaust_error(mock_time_sleep):
     step_context = []
 
     def mock_step(context):
-        nonlocal step_count, step_context
+        nonlocal step_count
         step_count += 1
         step_context.append(deepcopy(context))
 
@@ -4217,7 +4217,7 @@ def test_while_loop_max_exhaust_error(mock_time_sleep):
     step_context = []
 
     def mock_step(context):
-        nonlocal step_count, step_context
+        nonlocal step_count
         step_count += 1
         step_context.append(deepcopy(context))
 

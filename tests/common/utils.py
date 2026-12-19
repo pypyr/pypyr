@@ -1,7 +1,8 @@
 """Utility methods for test."""
-import logging
 from contextlib import contextmanager
 from copy import deepcopy
+import logging
+import sys
 from unittest.mock import MagicMock, Mock
 
 
@@ -69,3 +70,10 @@ def read_file_to_list(path):
     """
     with open(path, 'r') as file:
         return [line.rstrip() for line in file.readlines()]
+
+
+def not_iterable_msg(type_name):
+    """Return Python version-specific TypeError text for 'x not in obj'."""
+    if sys.version_info >= (3, 14):
+        return f"argument of type '{type_name}' is not a container or iterable"
+    return f"argument of type '{type_name}' is not iterable"
