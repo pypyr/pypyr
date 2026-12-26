@@ -1,8 +1,5 @@
 """Nested calls inside loops. These pipelines are in ./tests/pipelines/."""
 from pypyr import pipelinerunner
-from tests.common.utils import read_file_to_list
-
-expected_file_name = '{0}_expected_output.txt'
 
 
 def test_pipeline_nested():
@@ -49,10 +46,23 @@ def test_pipeline_nested_for():
 
 def test_pipeline_nested_for_deep():
     """Deep nested call control-of-flow works with for loop."""
-    pipename = 'tests/pipelines/call/nestedfordeep'
     out = pipelinerunner.run('tests/pipelines/call/nestedfordeep')
 
-    assert out['out'] == read_file_to_list(expected_file_name.format(pipename))
+    expected = ['begin']
+    for a in range(1, 4):
+        expected.append(f'A.{a}')
+        for b in ('a', 'b', 'c'):
+            expected.append(f'B.{b}')
+            for c in ('i', 'ii', 'iii'):
+                expected.append(f'C.{c}')
+                for d in ('x', 'xx', 'xxx'):
+                    expected.extend((f'D.{d}', 'end D'))
+                expected.append('end C')
+            expected.append('end B')
+        expected.append('end A')
+    expected.append('end')
+
+    assert out['out'] == expected
 
 
 def test_pipeline_nested_for_groups_from_iterators():
@@ -153,17 +163,38 @@ def test_pipeline_nested_while_swallow():
 
 def test_pipeline_nested_while_for():
     """Nested call control-of-flow works with while loop AND foreach."""
-    pipename = 'tests/pipelines/call/nestedwhilefor'
+    out = pipelinerunner.run('tests/pipelines/call/nestedwhilefor')
 
-    out = pipelinerunner.run(pipename)
-    assert out['out'] == read_file_to_list(expected_file_name.format(pipename))
+    expected = ['begin']
+    for outer in range(1, 4):
+        for item in ('a', 'b', 'c'):
+            expected.append(f'sg1.{outer}.{item}')
+            for inner in range(1, 5):
+                for inner_item in ('i', 'ii', 'iii'):
+                    expected.append(f'sg2.{outer}.{item}.{inner}.{inner_item}')
+            expected.append('sg1 end')
+    expected.append('end')
+
+    assert out['out'] == expected
 
 
 def test_pipeline_nested_while_for_retry():
     """Nested call control-of-flow works with while AND foreach AND retry."""
-    pipename = 'tests/pipelines/call/nestedwhileforretry'
-    out = pipelinerunner.run(pipename)
-    assert out['out'] == read_file_to_list(expected_file_name.format(pipename))
+    out = pipelinerunner.run('tests/pipelines/call/nestedwhileforretry')
+
+    expected = ['begin']
+    for outer in range(1, 4):
+        for item in ('a', 'b', 'c'):
+            for inner in range(1, 3):
+                for inner_item in ('i', 'ii', 'iii'):
+                    for retry in range(1, 4):
+                        expected.append(
+                            f'sg2.{outer}.{item}.{inner}.{inner_item}.{retry}')
+                    expected.append('sg2 end')
+            expected.extend((f'sg1.{outer}.{item}.2.iii.3', 'sg1 end'))
+    expected.extend(('root.3.c.1', 'end'))
+
+    assert out['out'] == expected
 
 # endregion while
 
